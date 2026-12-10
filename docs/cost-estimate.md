@@ -43,3 +43,29 @@ The workshop bill (€11.25) is small only because the node and the jobs were of
 - **What I'd change first:** switch off the Kafka node and the Dataflow worker, and let Pub/Sub write straight into BigQuery with a BigQuery subscription, which needs no workers. Validation moves into a SQL view (it would also handle the schema version 2 events I found in Session 9). I expect about $3 to $5 per month, well inside $20, and still well within the 15-minute freshness target.
 - **What Alpine Outdoor would lose:** replaying history from Kafka (the raw archive in Cloud Storage can still be reloaded) and the strict checks in Beam. Neither affects their ocean freight targets. I would keep Kafka and Dataflow in the design for the air-freight shippers that need them.
 - **Note on currency:** the budget is in US dollars in the brief, but my billing account is in euros, so the alert in Cloud Billing is set to €20.
+
+
+## Cost at 25 shippers (session 11)
+
+Assumptions: the platform grows to about four times today's events, roughly 580,000 events a month in total (about 1 GB). That is inside the free tiers for Pub/Sub (10 GiB) and BigQuery (10 GB storage, 1 TiB queries), so these figures are rounded up on purpose. Prices are approximate US dollars for europe-west3.
+
+| Part | Shared or per shipper | Per month, all 25 | Per shipper |
+|---|---|---|---|
+| Pub/Sub subscription traffic | Per shipper | $2.50 | $0.10 |
+| BigQuery dataset, storage, hourly loads and queries | Per shipper | $6.25 | $0.25 |
+| Cloud Storage archive (files and storage) | Per shipper | $12.50 | $0.50 |
+| Scheduled jobs per shipper (loads, weekly rail fetch for Alpine) | Per shipper | $3.75 | $0.15 |
+| Cloud Run API with a request limit per shipper | Shared | $3.00 | $0.12 |
+| Monitoring, logging, dashboards and alerts | Shared | $2.00 | $0.08 |
+| Dev project (a small copy of the platform) | Shared | $4.00 | $0.16 |
+| Hourly copy to a second EU region (later) | Shared | $4.00 | $0.16 |
+| Terraform state bucket and CI | Shared | $0.00 | $0.00 |
+| **Total** | | **$38.00** | **$1.52** |
+
+**Against the budget.** Alpine's budget is now $15 per shipper, the average across all 25. At about $1.52 per shipper I am $13.48 under it.
+
+**The 26th shipper.** It adds only its own parts: a dataset, a subscription, an archive folder and its scheduled jobs, about **$1.00 per month**. The shared parts stay the same.
+
+**Why I removed Kafka and Dataflow, if the budget is shared.** Shared across 25 shippers, my old design (one Kafka node and one Dataflow worker, about $245 a month) would be about $10 per shipper and fit. But it runs in one zone, so it breaks the 99.5% requirement. Making it survive a zone failure needs three Kafka nodes (about $345) and two Dataflow workers (about $260): $605 a month, or about $24 per shipper, which is over $15. Alpine's freshness also relaxes to 1 hour, so it does not need streaming at all.
+
+**If I were over budget,** I would cut in this order: the cross-region copy ($4), then the dev project ($4), then the API ($3). The first two cost resilience and safety, which I would tell the company.
