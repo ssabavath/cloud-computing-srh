@@ -35,3 +35,55 @@ Sessions run 16:30–19:00 in seminar room 1.4.
 - `project/` — brief, report template, marking criteria
 - `architecture/` — reference architecture
 - `event-generator/` — the shipment event generator used from session 2
+
+---
+
+# My platform: Alpine Outdoor (SHP01)
+
+A freight-analytics platform for **Alpine Outdoor**, an outdoor-gear seller that ships seasonal stock by sea. Targets: data no older than **15 minutes**, **55% on time on every lane**, and a budget of **$20 per month**.
+
+## What it does for Alpine
+
+- Takes shipment events (Pub/Sub, live path) and carrier rate and schedule files (Cloud Storage, batch path) and puts them in BigQuery dataset `freight`.
+- Calculates on-time rates per lane and carrier (`docs/reliability.sql`, `docs/metrics.md`). Two lanes miss the 55% target: Asia-North Europe (51.2%) and Transpacific (52.8%). The carriers behind them are ATL (11.8% on time) and ORS (0%).
+- Raises an alert when events wait too long to be read, so Alpine's operations view never goes stale without anyone knowing.
+
+## Architecture
+
+Diagram and design decisions: [docs/architecture/alpine-outdoor-platform.md](docs/architecture/alpine-outdoor-platform.md).
+Decisions and their evidence: [ADR 001 (Lambda vs Kappa)](docs/adr/001-processing-pattern.md), [ADR 002 (Kafka vs Pub/Sub)](docs/adr/002-kafka-vs-pubsub.md), [ADR 003 (BigQuery vs Databricks)](docs/adr/003-bigquery-vs-databricks.md).
+Cost: [docs/cost-estimate.md](docs/cost-estimate.md). Results: [docs/metrics.md](docs/metrics.md).
+
+## Deploy from scratch
+
+Project `cc-sandeep`, region `europe-west3`. Run `gcloud config set project cc-sandeep` first. In each folder run `terraform init && terraform apply`:
+
+1. `sessions/02-storing-data-in-the-cloud/starter`: BigQuery dataset and tables, Cloud Storage; then `./load.sh` loads the rates, bookings and schedules.
+2. `sessions/06-pub-sub-and-app-engine/starter`: Pub/Sub topics (with a dead-letter topic) and subscriptions, App Engine.
+3. `sessions/07-dataflow/starter`: Dataflow service accounts and bucket; then `pipeline/run-on-dataflow.sh` starts the streaming job.
+4. `sessions/10-production-readiness-and-project-lab/starter`: alert, dashboard and budget (copy `terraform.tfvars.example` to `terraform.tfvars` first).
+
+The Kafka (sessions 04 and 05) and Spark (session 08) parts were used to compare patterns; they are not needed for Alpine's launch platform (see ADR 002 and the cost estimate).
+
+## Switch it off
+
+```bash
+gcloud dataflow jobs list --region europe-west3 --status=active     # drain any job listed
+gcloud dataproc clusters list --region europe-west3                  # delete any cluster listed
+cd sessions/04-docker-and-kubernetes-on-gke/starter && terraform apply -var node_count=0   # Kafka node
+```
+
+## How I would hear that freshness broke
+
+Alert **"Air events are waiting too long"** (Cloud Monitoring): it fires when the oldest unread message on the `air-events-dataflow` subscription is older than **10 minutes**, below Alpine's 15-minute target. It emails me and links to a runbook (is the Dataflow job running, what does its system lag show). I tested it on 10 Dec 2026 by publishing a message with nothing reading it: the email arrived about 10 minutes later. The dashboard "Freight platform" shows the same numbers.
+
+## CI
+
+GitHub Actions (`.github/workflows/ci.yml`) runs `terraform fmt -check` and `terraform validate`, and the pipeline's Python tests, on every push and pull request. I checked that it fails on a badly formatted file and passes after the fix (pull request #1 in my fork).
+
+## Created by hand, not in code
+
+- The Dataflow job itself is started with `run-on-dataflow.sh`, not by Terraform.
+- Kafka topics and the producers are applied with `kubectl` from YAML in the repo.
+- The Databricks Free Edition workspace and notebook (outside Google Cloud).
+- GitHub: the fork, the access token and enabling Actions.

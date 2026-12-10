@@ -52,3 +52,12 @@ We will use Pub/Sub and Dataflow for the proposed live path and Cloud Storage wi
 - **Freshness:** The live pipeline is designed to support the 15-minute target. Batch rate data will be updated on a schedule.
 - **Complexity:** Two processing paths must be maintained and monitored.
 - **What gets harder:** Maintaining consistency between live and batch data requires additional care. Reprocessing historical data and reconciling results across both paths also add complexity.
+
+## Update, 10 December 2026
+
+The consequence above said the $20 budget "must be validated against actual service usage". I validated it in Session 10 (`docs/cost-estimate.md`).
+
+- **Lambda was the right pattern.** In Session 8 I built the Kappa version too (one Kafka log replayed through Spark). It matched the batch result exactly on 18 carrier-date rows. The 204 arrivals missing from the stream were schema-version-2 events (1,772 of 144,670 messages use `carrier_code` and `occurred_at`), which Beam dropped because `event_time` is required. Kappa gave nothing Alpine needs, and it needs a 24/7 Kafka node.
+- **The live path as built is over budget.** A Dataflow streaming worker (about $130 per month) plus the Kafka node (about $115) puts the platform at about $250 per month against $20.
+- **Change:** the live path becomes Pub/Sub straight into BigQuery with a BigQuery subscription, with no Dataflow workers and no Kafka. Validation and the version-2 field names move into a SQL view. Expected cost about $3 to $5 per month, with freshness still within 15 minutes.
+- **Status:** Accepted, amended.
