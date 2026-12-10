@@ -29,6 +29,6 @@ At least two, and what you decided.
 
 ## Assumptions
 
-- The rail operators' CSV files have the same columns as ocean events, plus a vessel-less movement type. I would ask for a sample file before building.
+- The rail operators' CSV files have the same columns as ocean events, plus a movement type. I would ask for a sample file before building.
 - Alpine's 99.5% uptime still applies, even though its freshness relaxes to 1 hour.
 - The 25 shippers all send events in the same shape (schema version 2 included), so one subscription filter per shipper is enough.
