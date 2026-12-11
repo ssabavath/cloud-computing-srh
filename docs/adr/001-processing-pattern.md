@@ -3,7 +3,7 @@
 
 ## Status
 
-Accepted
+Accepted. The live path is replaced by ADR 005 (11 December 2026).
 
 Date: 2026-11-22
 
