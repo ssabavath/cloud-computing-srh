@@ -1,6 +1,6 @@
 # Cost estimate
 
-Launch customer: SHP01 Alpine Outdoor (budget $40 per month (it was $20 until 11 December), then $15 per shipper after the Session 11 brief; my billing account is in euros)
+Launch customer: SHP01 Alpine Outdoor (budget $40 per month, raised from $20 on 11 December; then $15 per shipper after the Session 11 brief; my billing account is in euros)
 
 ## What I've spent so far
 
@@ -69,3 +69,15 @@ Assumptions: the platform grows to about four times today's events, roughly 580,
 **Why I removed Kafka and Dataflow, if the budget is shared.** Shared across 25 shippers, my old design (one Kafka node and one Dataflow worker, about $245 a month) would be about $10 per shipper and fit. But it runs in one zone, so it breaks the 99.5% requirement. Making it survive a zone failure needs three Kafka nodes (about $345) and two Dataflow workers (about $260): $605 a month, or about $24 per shipper, which is over $15. Alpine's freshness also relaxes to 1 hour, so it does not need streaming at all.
 
 **If I were over budget,** I would cut in this order: the cross-region copy ($4), then the dev project ($4), then the API ($3). The first two cost resilience and safety, which I would tell the company.
+## Does the redesign fit the new budget? (11 December update)
+
+Alpine's launch budget is now $40 a month, and its cut of the redesign is still $15 per shipper ($375 for 25).
+
+| Design | Cost per month | Against the $40 budget |
+|---|---|---|
+| Version 1 (Kafka and Dataflow) | about $250 | Over by about $210 |
+| Version 2 (Pub/Sub into BigQuery) | about $3 to $5 | Under by about $35 |
+
+The redesign needs no change. 25 shippers cost about $38 in total, which is $1.52 each.
+I did not add Dataflow back with the extra room. One worker costs about $130 a month, which is over $40 by itself.
+Alpine's freshness target is 1 hour, so it does not need streaming.
