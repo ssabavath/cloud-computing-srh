@@ -1,6 +1,6 @@
 # Cost estimate
 
-Launch customer: SHP01 Alpine Outdoor (budget €50 per month; my billing account is in euros)
+Launch customer: SHP01 Alpine Outdoor (budget $20 per month, then $15 per shipper after the Session 11 brief; my billing account is in euros)
 
 ## What I've spent so far
 
