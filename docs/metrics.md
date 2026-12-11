@@ -5,7 +5,7 @@
 **Focus:** Cost  
 **Freshness target:** 15 minutes  
 **Reliability target:** 55% on time on every lane  
-**Monthly platform budget:** $20
+**Monthly platform budget:** $40
 
 ## Delay and reliability by lane
 

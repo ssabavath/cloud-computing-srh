@@ -6,7 +6,7 @@ Accepted
 Date: 2026-12-11
 
 ## Context
-Launch customer: SHP01 Alpine Outdoor. After the Session 11 brief its budget is $15 per shipper per month (it was $20) and its freshness target relaxes from 15 minutes to 1 hour. The platform will serve 25 shippers.
+Launch customer: SHP01 Alpine Outdoor. After the Session 11 brief its redesign budget is $15 per shipper per month (its own platform budget is now $40, it was $20), and its freshness target relaxes from 15 minutes to 1 hour. The platform will serve 25 shippers.
 
 Left running, my live path costs about $250 a month: Kafka on GKE about $115 and a Dataflow worker about $130 (docs/cost-estimate.md). Alpine now needs data within the hour, so it does not need streaming.
 

@@ -40,7 +40,7 @@ Sessions run 16:30–19:00 in seminar room 1.4.
 
 # My platform: Alpine Outdoor (SHP01)
 
-A freight-analytics platform for **Alpine Outdoor**, an outdoor-gear seller that ships seasonal stock by sea. Targets: data no older than **15 minutes**, **55% on time on every lane**, and a budget of **$20 per month**.
+A freight-analytics platform for **Alpine Outdoor**, an outdoor-gear seller that ships seasonal stock by sea. Targets: data no older than **15 minutes**, **55% on time on every lane**, and a budget of **$40 per month**.
 
 ## What it does for Alpine
 

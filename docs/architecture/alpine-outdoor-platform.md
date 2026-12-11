@@ -4,7 +4,7 @@
 **Architecture:** Cost-conscious Lambda architecture  
 **Freshness target:** 15 minutes  
 **Reliability target:** At least 55% on time on every lane  
-**Budget:** $20 per month  
+**Budget:** $40 per month  
 **Transport mode:** Ocean only
 
 ## Architecture diagram
@@ -41,8 +41,8 @@ flowchart LR
 
 - Keep the live pipeline small and monitor its resource usage.
 - Use scheduled batch processing for daily rate files.
-- Monitor BigQuery storage and query costs against the $20 monthly budget.
+- Monitor BigQuery storage and query costs against the $40 monthly budget.
 - Track on-time performance for all four shipping lanes.
 - Investigate carriers that underperform the 55% reliability target.
 
-**Important:** The $20 budget must be validated against actual Google Cloud usage.
+**Important:** The $40 budget must be validated against actual Google Cloud usage.

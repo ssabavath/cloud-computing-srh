@@ -1,6 +1,6 @@
 # Impact of the evolution brief
 
-Launch customer: SHP01 Alpine Outdoor (ocean and, newly, rail; today $20 per month, with the redesign $15 per shipper per month and freshness of 1 hour)
+Launch customer: SHP01 Alpine Outdoor (ocean and, newly, rail; today $40 per month, with the redesign $15 per shipper per month and freshness of 1 hour)
 
 ## Requirement by requirement
 

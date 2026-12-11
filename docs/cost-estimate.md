@@ -1,6 +1,6 @@
 # Cost estimate
 
-Launch customer: SHP01 Alpine Outdoor (budget $20 per month, then $15 per shipper after the Session 11 brief; my billing account is in euros)
+Launch customer: SHP01 Alpine Outdoor (budget $40 per month (it was $20 until 11 December), then $15 per shipper after the Session 11 brief; my billing account is in euros)
 
 ## What I've spent so far
 
@@ -38,11 +38,11 @@ The workshop bill (€11.25) is small only because the node and the jobs were of
 
 ## Against the budget
 
-- **Total per month against the budget:** about $250 against $20, so I am over by about $230, roughly 12 times the budget.
+- **Total per month against the budget:** about $250 against $40, so I am over by about $210, roughly 6 times the budget (the budget was $20 until 11 December, when it was raised to $40).
 - **The most expensive part, and why I need it:** the Dataflow worker and the Kafka node, each above $100. Kafka gave me the replayable log (Kappa) and Dataflow validated events with Beam. Alpine Outdoor does not need either to meet its freshness target of 15 minutes.
-- **What I'd change first:** switch off the Kafka node and the Dataflow worker, and let Pub/Sub write straight into BigQuery with a BigQuery subscription, which needs no workers. Validation moves into a SQL view (it would also handle the schema version 2 events I found in Session 9). I expect about $3 to $5 per month, well inside $20, and still well within the 15-minute freshness target.
+- **What I'd change first:** switch off the Kafka node and the Dataflow worker, and let Pub/Sub write straight into BigQuery with a BigQuery subscription, which needs no workers. Validation moves into a SQL view (it would also handle the schema version 2 events I found in Session 9). I expect about $3 to $5 per month, well inside $40, and still well within the 15-minute freshness target.
 - **What Alpine Outdoor would lose:** replaying history from Kafka (the raw archive in Cloud Storage can still be reloaded) and the strict checks in Beam. Neither affects their ocean freight targets. I would keep Kafka and Dataflow in the design for the air-freight shippers that need them.
-- **Note on currency:** the budget is in US dollars in the brief, but my billing account is in euros, so the alert in Cloud Billing is set to €20.
+- **Note on currency:** the budget is in US dollars in the brief, but my billing account is in euros, so the alert in Cloud Billing is set to €40.
 
 
 ## Cost at 25 shippers (session 11)
