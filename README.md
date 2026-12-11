@@ -87,3 +87,4 @@ GitHub Actions (`.github/workflows/ci.yml`) runs `terraform fmt -check` and `ter
 - Kafka topics and the producers are applied with `kubectl` from YAML in the repo.
 - The Databricks Free Edition workspace and notebook (outside Google Cloud).
 - GitHub: the fork, the access token and enabling Actions.
+- The "€50 Monthly Budget Alert" in Cloud Billing: a safety alert (50%, 90%, 100%, 150%) that I made in the console in Workshop 1. It only sends emails and does not stop anything.
