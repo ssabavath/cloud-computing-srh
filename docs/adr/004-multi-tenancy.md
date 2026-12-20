@@ -1,7 +1,7 @@
 # ADR 004: One BigQuery dataset per shipper
 
 ## Status
-Proposed
+Accepted
 
 Date: 2026-12-10
 
